@@ -28,6 +28,8 @@ jobs:
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33" "platform-tools"
+          sudo ln -sfn $ANDROID_HOME/cmdline-tools/latest $ANDROID_HOME/tools
+          ls $ANDROID_HOME/tools/bin
           ls $ANDROID_HOME/build-tools
 
       - name: Build APK
